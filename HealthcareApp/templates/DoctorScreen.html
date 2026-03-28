@@ -1,0 +1,82 @@
+{% load static %}
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>Blockchain for Secure Health</title>
+<meta name="keywords" content="" />
+<meta name="Premium Series" content="" />
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+</head>
+<body>
+<!-- start header -->
+<div id="header">
+	<div id="logo">
+		<h1><span><center>Quantum Resistance Blockchain for Secure Health Data
+
+</center></span></h1>
+		
+	</div>
+	<div id="menu">
+		<ul id="main">
+			<li><a href="{% url 'ViewAppointments' %}"><font size="3" color="white">View Appointments</a></li><td></td>
+			<li><a href="{% url 'BlockchainInfo' %}"><font size="3" color="white">Blockchain Info</a></li><td></td>
+			<li><a href="{% url 'index' %}"><font size="3" color="white">Logout</a></li><td></td>
+			<td></td>
+			
+     
+		</ul>
+		
+	</div>
+	
+</div>
+<div id="wrapper">
+	<!-- start page -->
+	<div id="page">
+		
+		<!-- start content -->
+		<div id="content" style="width: 100%; float: none;">
+			<div class="flower"><center><img src="{% static 'images/tra.jpg' %}" alt="" width="600" height="200" /></center></div>
+			<br/><br/>
+			<center><div style="background-color: #f5f5f5; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 20px auto; max-width: 900px;"><font size="4" color="#000000" style="font-weight: bold; line-height: 1.8;">{{ data|safe }}</font></div></center>
+			{% if enc_key %}
+			<div style="border: 3px solid #dc3545; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 800px; background: #fff8f8;">
+				<h3 style="color: #dc3545; margin-top: 0;">🔑 Quantum Encryption Key — Save This Now!</h3>
+				<p style="color: #333; font-size: 14px;">
+					File <strong>{{ enc_filename }}</strong> is encrypted. Share this key with the patient so they can decrypt and view the prescription file.
+					<strong>This key will NOT be shown again.</strong>
+				</p>
+				<div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 6px; padding: 12px; margin-bottom: 10px;">
+					<strong style="color: #856404;">⚠️ Decryption Key:</strong><br/>
+					<span style="font-family: 'Courier New', monospace; font-size: 14px; font-weight: bold;
+					             background: #fff; padding: 8px; border-radius: 4px; border: 1px solid #ccc;
+					             display: block; margin-top: 6px; word-break: break-all; letter-spacing: 1px; color: #000;">{{ enc_key }}</span>
+				</div>
+				<div style="color: #555; font-size: 12px;">Without this key, the file cannot be decrypted or accessed.</div>
+			</div>
+			{% endif %}
+		<center>
+		
+			<table align="center">
+			<tr>
+			<h3>
+			</p></h3>
+			</table>
+			</center><br /><div class="post">
+				
+				<div class="entry">
+					
+				</div>
+			</div>
+		</div>
+		<!-- end content -->
+		<!-- start sidebars -->
+		
+		<!-- end sidebars -->
+		<div style="clear: both;">&nbsp;</div>
+	</div>
+	<!-- end page -->
+</div>
+</body>
+</html>
+
+

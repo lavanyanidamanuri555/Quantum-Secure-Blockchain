@@ -1,0 +1,180 @@
+{% load static %}
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>Transaction Details</title>
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+<style>
+body {
+  background: #f0f2f5;
+}
+.success-card {
+    background: #28a745;
+    border: 3px solid #1e7e34;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    color: white;
+}
+.tx-details {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+.tx-item {
+    padding: 20px;
+    margin: 15px 0;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-left: 6px solid #28a745;
+    border-radius: 8px;
+}
+.tx-hash {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    word-break: break-all;
+    color: #0056b3;
+    background: #e7f3ff;
+    padding: 12px;
+    border-radius: 5px;
+    margin-top: 8px;
+    border: 1px solid #b3d9ff;
+}
+.success-icon {
+    color: #28a745;
+    font-size: 80px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+.label {
+    font-weight: bold;
+    color: #000000;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+.value {
+    color: #000000;
+    font-size: 16px;
+    font-weight: bold;
+}
+.continue-btn {
+    padding: 15px 50px;
+    background: #28a745;
+    color: white;
+    border: 2px solid #1e7e34;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s;
+}
+.continue-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.5);
+}
+</style>
+</head>
+<body>
+<div id="header">
+    <div id="logo">
+        <h1><span><center>Quantum Resistance Blockchain for Secure Health Data</center></span></h1>
+    </div>
+    <div id="menu">
+        <ul id="main">
+            <li><a href="{% url 'index' %}"><font size="3" color="white">Home</a></li>
+            <li><a href="{% url 'BlockchainInfo' %}"><font size="3" color="white">Blockchain Info</a></li>
+        </ul>
+    </div>
+</div>
+<div id="wrapper">
+    <div id="page">
+        <div id="content">
+            <br/><br/>
+            <center>
+                <div class="success-icon">✓</div>
+                <h2 style="color: #28a745; font-size: 32px; font-weight: bold;">Transaction Successful!</h2>
+            </center>
+            
+            <div class="success-card">
+                <center><h2 style="font-size: 24px; margin: 0;">{{ message|safe }}</h2></center>
+            </div>
+
+            <div class="tx-details">
+                <h2 style="color: #000000; border-bottom: 4px solid #28a745; padding-bottom: 15px; margin-bottom: 25px; font-size: 26px;">📋 Transaction Details</h2>
+                
+                <div class="tx-item">
+                    <div class="label">🔗 Transaction Hash:</div>
+                    <div class="tx-hash">{{ tx_hash }}</div>
+                </div>
+                
+                <div class="tx-item">
+                    <div class="label">📦 Block Number:</div>
+                    <div class="value" style="font-size: 22px; font-weight: bold; color: #28a745; margin-top: 5px; background: #e8f5e9; padding: 10px; border-radius: 5px; display: inline-block;">{{ block_number }}</div>
+                </div>
+                
+                <div class="tx-item">
+                    <div class="label">📄 Contract Address:</div>
+                    <div class="tx-hash">{{ contract_address }}</div>
+                </div>
+                
+                <div class="tx-item">
+                    <div class="label">👤 From Account:</div>
+                    <div class="tx-hash">{{ from_account }}</div>
+                </div>
+                
+                <div class="tx-item">
+                    <div class="label">⛽ Gas Used:</div>
+                    <div class="value" style="font-size: 22px; font-weight: bold; color: #ff6600; margin-top: 5px; background: #fff3e0; padding: 10px; border-radius: 5px; display: inline-block;">{{ gas_used }} units</div>
+                </div>
+                
+                <div class="tx-item">
+                    <div class="label">✅ Status:</div>
+                    <div class="value" style="font-size: 22px; font-weight: bold; color: #28a745; margin-top: 5px; background: #e8f5e9; padding: 10px; border-radius: 5px; display: inline-block;">{{ status }}</div>
+                </div>
+            </div>
+
+            {% if enc_key %}
+            <div class="tx-details" style="border: 3px solid #dc3545;">
+                <h2 style="color: #dc3545; border-bottom: 4px solid #dc3545; padding-bottom: 15px; margin-bottom: 25px; font-size: 22px;">
+                    🔑 Quantum Encryption Key — Save This Now!
+                </h2>
+                <p style="color: #333; font-size: 15px; margin-bottom: 15px;">
+                    Your file <strong>{{ enc_filename }}</strong> has been encrypted using a quantum-generated AES key.
+                    <strong>This key is required to decrypt and access the file.</strong>
+                    Without it, the file cannot be opened.
+                </p>
+                <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+                    <div style="font-weight: bold; color: #856404; margin-bottom: 8px; font-size: 15px;">
+                        ⚠️ Copy and store this key securely. It will NOT be shown again.
+                    </div>
+                    <div style="font-family: 'Courier New', monospace; font-size: 14px; font-weight: bold;
+                                color: #000; background: #fff; padding: 12px; border-radius: 5px;
+                                border: 1px solid #ccc; word-break: break-all; letter-spacing: 1px;">
+                        {{ enc_key }}
+                    </div>
+                </div>
+                <div style="color: #555; font-size: 13px;">
+                    <strong>How to use:</strong> When you (or the authorized doctor/patient) click "Download" or "View Report",
+                    you will be prompted to enter this key. Only the correct key will decrypt the file.
+                </div>
+            </div>
+            {% endif %}
+
+            <center>
+                <br/>
+                <a href="{{ back_url }}"><button class="continue-btn">Continue →</button></a>
+            </center>
+        </div>
+        <div style="clear: both;">&nbsp;</div>
+    </div>
+</div>
+</body>
+</html>

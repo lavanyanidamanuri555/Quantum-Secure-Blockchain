@@ -1,0 +1,133 @@
+{% load static %}
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>Blockchain Information</title>
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+<style>
+body {
+    background: #f0f2f5;
+}
+#content {
+    width: 100%;
+    float: none;
+}
+.info-card {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 900px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.info-title {
+    color: #000000;
+    font-size: 22px;
+    font-weight: bold;
+    border-bottom: 4px solid #3498db;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+.info-item {
+    padding: 15px;
+    margin: 10px 0;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-left: 5px solid #3498db;
+    border-radius: 5px;
+}
+.info-item strong {
+    color: #000000;
+    font-size: 16px;
+    font-weight: bold;
+}
+.hash-value {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    word-break: break-all;
+    color: #0056b3;
+    background: #e7f3ff;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 8px;
+    display: block;
+    border: 1px solid #b3d9ff;
+}
+.info-item .value {
+    color: #000000;
+    font-size: 16px;
+    font-weight: bold;
+}
+table {
+    background: white;
+    border: 2px solid #dee2e6;
+}
+table th {
+    background: #3498db;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+table td {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    color: #000000;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+<div id="header">
+    <div id="logo">
+        <h1><span><center>Quantum Resistance Blockchain for Secure Health Data</center></span></h1>
+    </div>
+    <div id="menu">
+        <ul id="main">
+            <li><a href="{% url 'index' %}"><font size="3" color="white">Home</a></li>
+            <li class="current_page_item"><a href="{% url 'BlockchainInfo' %}"><font size="3" color="white">Blockchain Info</a></li>
+        </ul>
+    </div>
+</div>
+<div id="wrapper">
+    <div id="page">
+        <div id="content">
+            <br/><br/>
+            <center><h2 style="color: #000000; font-size: 28px; font-weight: bold; margin: 20px 0;">Blockchain Network Information</h2></center>
+            
+            <div class="info-card">
+                <h3 class="info-title">Contract Details</h3>
+                <div class="info-item">
+                    <strong>Contract Address:</strong><br/>
+                    <span class="hash-value">{{ contract_address }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Network:</strong> <span class="value">{{ network }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Network ID:</strong> <span class="value">{{ network_id }}</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3 class="info-title">Available Accounts</h3>
+                {{ accounts_html|safe }}
+            </div>
+
+            <div class="info-card">
+                <h3 class="info-title">Statistics</h3>
+                <div class="info-item">
+                    <strong>Total Users:</strong> <span class="value">{{ total_users }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Total Appointments:</strong> <span class="value">{{ total_appointments }}</span>
+                </div>
+            </div>
+        </div>
+        <div style="clear: both;">&nbsp;</div>
+    </div>
+</div>
+</body>
+</html>

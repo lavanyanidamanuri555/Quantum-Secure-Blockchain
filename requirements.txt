@@ -1,0 +1,7 @@
+numpy==1.21.6
+qiskit-terra==0.22.4
+qiskit-aer==0.11.2
+cryptography==38.0.4
+pycryptodome==3.18.0
+Django==3.2.23
+web3==5.31.4
